@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 15% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 14%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 220 15% 20%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 42%;
+
+    --accent: 220 14% 92%;
+    --accent-foreground: 220 15% 14%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 86%;
+    --input: 220 14% 86%;
+    --ring: 38 92% 50%;
+
+    --radius: 0.75rem;
+
+    --gold: 38 92% 50%;
+    --gold-foreground: 0 0% 100%;
+    --gold-muted: 38 60% 35%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 90% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 210 80% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --navy: 216 63% 10%;
+    --navy-foreground: 215 20% 78%;
+    --navy-light: 216 40% 18%;
+    --navy-deep: 216 70% 7%;
+
+    --sidebar-background: 220 14% 96%;
+    --sidebar-foreground: 220 15% 22%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 90%;
+    --sidebar-accent-foreground: 220 15% 14%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 38 92% 50%;
+    --sidebar-link-active: 28 70% 26%;
+
+    /* Stage colors */
+    --stage-screening: 215 16% 47%;
+    --stage-documents: 210 80% 55%;
+    --stage-verification: 45 93% 47%;
+    --stage-medical: 25 95% 53%;
+    --stage-visa: 270 60% 55%;
+    --stage-predeparture: 175 80% 40%;
+    --stage-deployed: 160 84% 39%;
+    --stage-onhold: 0 84% 60%;
+  }
+
+  .dark {
+    --background: 216 63% 10%;
+    --foreground: 210 20% 95%;
+    --card: 216 50% 14%;
+    --card-foreground: 210 20% 95%;
+    --popover: 216 50% 14%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 216 63% 10%;
+    --secondary: 216 40% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 216 35% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 216 40% 22%;
+    --accent-foreground: 210 20% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 30% 22%;
+    --input: 216 30% 22%;
+    --ring: 38 92% 50%;
+    --gold-muted: 38 60% 30%;
+    --sidebar-background: 216 70% 7%;
+    --sidebar-foreground: 215 20% 78%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 40% 14%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 216 40% 15%;
+    --sidebar-ring: 38 92% 50%;
+    --sidebar-link-active: 38 92% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gold { color: hsl(var(--gold)); }
+  .text-sidebar-link-active { color: hsl(var(--sidebar-link-active)); }
+  .text-success { color: hsl(var(--success)); }
+  .text-warning { color: hsl(var(--warning)); }
+  .text-info { color: hsl(var(--info)); }
+  .bg-gold { background-color: hsl(var(--gold)); }
+  .bg-gold\/10 { background-color: hsl(var(--gold) / 0.1); }
+  .bg-gold\/20 { background-color: hsl(var(--gold) / 0.2); }
+  .bg-success { background-color: hsl(var(--success)); }
+  .bg-success\/10 { background-color: hsl(var(--success) / 0.1); }
+  .bg-warning { background-color: hsl(var(--warning)); }
+  .bg-warning\/10 { background-color: hsl(var(--warning) / 0.1); }
+  .bg-info { background-color: hsl(var(--info)); }
+  .bg-info\/10 { background-color: hsl(var(--info) / 0.1); }
+  .bg-navy { background-color: hsl(var(--navy)); }
+  .bg-navy-light { background-color: hsl(var(--navy-light)); }
+  .bg-navy-deep { background-color: hsl(var(--navy-deep)); }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)), hsl(38, 80%, 60%));
+  }
+
+  .shadow-gold {
+    box-shadow: 0 4px 20px -4px hsl(var(--gold) / 0.3);
+  }
+
+  .shadow-card {
+    box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.2), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 0.75rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    @apply bg-primary text-primary-foreground rounded-md text-sm font-medium;
+  }
+
+  /* 12-column dashed ghost grid for form builder canvas */
+  .form-builder-ghost {
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% / 12 - 1px),
+      hsl(var(--border) / 0.35) calc(100% / 12 - 1px),
+      hsl(var(--border) / 0.35) calc(100% / 12)
+    );
+    background-size: calc(100% / 12) 100%;
+  }
+
+  .stage-screening { background-color: hsl(var(--stage-screening)); }
+  .stage-documents { background-color: hsl(var(--stage-documents)); }
+  .stage-verification { background-color: hsl(var(--stage-verification)); }
+  .stage-medical { background-color: hsl(var(--stage-medical)); }
+  .stage-visa { background-color: hsl(var(--stage-visa)); }
+  .stage-predeparture { background-color: hsl(var(--stage-predeparture)); }
+  .stage-deployed { background-color: hsl(var(--stage-deployed)); }
+  .stage-onhold { background-color: hsl(var(--stage-onhold)); }
+}
